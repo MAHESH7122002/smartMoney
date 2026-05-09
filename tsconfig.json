@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "checkJs": false,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "removeComments": true,
+    "noEmit": true,
+    "incremental": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@sma/shared-types": [
+        "./packages/shared-types/src"
+      ],
+      "@sma/shared-types/*": [
+        "./packages/shared-types/src/*"
+      ],
+      "@sma/db": [
+        "./packages/db/src"
+      ],
+      "@sma/db/*": [
+        "./packages/db/src/*"
+      ],
+      "@sma/sms-regex": [
+        "./packages/sms-regex/src"
+      ],
+      "@sma/sms-regex/*": [
+        "./packages/sms-regex/src/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".expo",
+    ".next"
+  ],
+  "extends": "expo/tsconfig.base"
+}

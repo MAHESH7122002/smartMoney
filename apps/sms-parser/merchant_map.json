@@ -1,0 +1,467 @@
+{
+  "food_delivery": {
+    "swiggy": {
+      "patterns": ["SWIGGY", "SWGY", "SWIGGY TECHNOLOGIES", "SWIGGY*", "SWGY*"],
+      "normalized": "Swiggy",
+      "category": "Food & Dining"
+    },
+    "zomato": {
+      "patterns": ["ZOMATO", "ZMTO", "ZOMATO MEDIA", "ZOMATO*"],
+      "normalized": "Zomato",
+      "category": "Food & Dining"
+    },
+    "dominos": {
+      "patterns": ["DOMINOS", "DOMINO'S", "DOMINOS PIZZA", "JUBILANT FOODWORKS"],
+      "normalized": "Domino's Pizza",
+      "category": "Food & Dining"
+    },
+    "mcdonalds": {
+      "patterns": ["MCDONALD", "MCDONALDS", "MCD ", "HARDCASTLE"],
+      "normalized": "McDonald's",
+      "category": "Food & Dining"
+    },
+    "kfc": {
+      "patterns": ["KFC", "KENTUCKY FRIED", "DEVYANI INTERNATIONAL"],
+      "normalized": "KFC",
+      "category": "Food & Dining"
+    },
+    "pizzahut": {
+      "patterns": ["PIZZA HUT", "PIZZAHUT", "YUM RESTAURANTS"],
+      "normalized": "Pizza Hut",
+      "category": "Food & Dining"
+    },
+    "burgerking": {
+      "patterns": ["BURGER KING", "BURGERKING", "BK "],
+      "normalized": "Burger King",
+      "category": "Food & Dining"
+    },
+    "subway": {
+      "patterns": ["SUBWAY", "SUBWAY SYSTEMS"],
+      "normalized": "Subway",
+      "category": "Food & Dining"
+    }
+  },
+  "ride_sharing": {
+    "uber": {
+      "patterns": ["UBER", "UBER INDIA", "UBER TRIP", "UBER*"],
+      "normalized": "Uber",
+      "category": "Transport"
+    },
+    "ola": {
+      "patterns": ["OLA", "OLA CABS", "ANI TECHNOLOGIES", "OLACABS"],
+      "normalized": "Ola",
+      "category": "Transport"
+    },
+    "rapido": {
+      "patterns": ["RAPIDO", "RAPIDO BIKE"],
+      "normalized": "Rapido",
+      "category": "Transport"
+    },
+    "meru": {
+      "patterns": ["MERU", "MERU CABS"],
+      "normalized": "Meru Cabs",
+      "category": "Transport"
+    }
+  },
+  "ecommerce": {
+    "amazon": {
+      "patterns": ["AMAZON", "AMZN", "AMAZON INDIA", "AMAZON PAY", "AMAZON SELLER", "CLOUDTAIL"],
+      "normalized": "Amazon",
+      "category": "Shopping"
+    },
+    "flipkart": {
+      "patterns": ["FLIPKART", "FLPKRT", "FLIPKART INDIA", "EKART"],
+      "normalized": "Flipkart",
+      "category": "Shopping"
+    },
+    "myntra": {
+      "patterns": ["MYNTRA", "MYNTRA DESIGNS"],
+      "normalized": "Myntra",
+      "category": "Shopping"
+    },
+    "meesho": {
+      "patterns": ["MEESHO", "FASHNEAR TECHNOLOGIES"],
+      "normalized": "Meesho",
+      "category": "Shopping"
+    },
+    "ajio": {
+      "patterns": ["AJIO", "AJIO.COM"],
+      "normalized": "Ajio",
+      "category": "Shopping"
+    },
+    "snapdeal": {
+      "patterns": ["SNAPDEAL", "JASPER INFOTECH"],
+      "normalized": "Snapdeal",
+      "category": "Shopping"
+    },
+    "nykaa": {
+      "patterns": ["NYKAA", "FSN E-COMMERCE"],
+      "normalized": "Nykaa",
+      "category": "Shopping"
+    }
+  },
+  "groceries": {
+    "bigbasket": {
+      "patterns": ["BIGBASKET", "BIG BASKET", "INNOVATIVE RETAIL"],
+      "normalized": "BigBasket",
+      "category": "Groceries"
+    },
+    "blinkit": {
+      "patterns": ["BLINKIT", "GROFERS", "BLINK COMMERCE"],
+      "normalized": "Blinkit",
+      "category": "Groceries"
+    },
+    "zepto": {
+      "patterns": ["ZEPTO", "KIRANAKART TECHNOLOGIES"],
+      "normalized": "Zepto",
+      "category": "Groceries"
+    },
+    "dunzo": {
+      "patterns": ["DUNZO", "DUNZO DIGITAL"],
+      "normalized": "Dunzo",
+      "category": "Groceries"
+    },
+    "jiomart": {
+      "patterns": ["JIOMART", "JIO MART", "RELIANCE RETAIL"],
+      "normalized": "JioMart",
+      "category": "Groceries"
+    },
+    "dmart": {
+      "patterns": ["DMART", "D-MART", "AVENUE SUPERMARTS"],
+      "normalized": "DMart",
+      "category": "Groceries"
+    }
+  },
+  "retail": {
+    "reliance_digital": {
+      "patterns": ["RELIANCE DIGITAL", "RELIANCE RETAIL"],
+      "normalized": "Reliance Digital",
+      "category": "Shopping"
+    },
+    "croma": {
+      "patterns": ["CROMA", "INFINITI RETAIL"],
+      "normalized": "Croma",
+      "category": "Shopping"
+    },
+    "lifestyle": {
+      "patterns": ["LIFESTYLE", "LIFESTYLE STORES"],
+      "normalized": "Lifestyle",
+      "category": "Shopping"
+    },
+    "westside": {
+      "patterns": ["WESTSIDE", "TRENT LIMITED"],
+      "normalized": "Westside",
+      "category": "Shopping"
+    },
+    "pantaloons": {
+      "patterns": ["PANTALOONS", "ADITYA BIRLA FASHION"],
+      "normalized": "Pantaloons",
+      "category": "Shopping"
+    },
+    "shoppers_stop": {
+      "patterns": ["SHOPPERS STOP", "SHOPPERSSTOP"],
+      "normalized": "Shoppers Stop",
+      "category": "Shopping"
+    },
+    "max_fashion": {
+      "patterns": ["MAX FASHION", "MAX RETAIL"],
+      "normalized": "Max Fashion",
+      "category": "Shopping"
+    }
+  },
+  "entertainment": {
+    "bookmyshow": {
+      "patterns": ["BOOKMYSHOW", "BMS", "BIGTREE ENTERTAINMENT"],
+      "normalized": "BookMyShow",
+      "category": "Entertainment"
+    },
+    "netflix": {
+      "patterns": ["NETFLIX", "NETFLIX.COM"],
+      "normalized": "Netflix",
+      "category": "Entertainment"
+    },
+    "amazon_prime": {
+      "patterns": ["PRIME VIDEO", "AMAZON PRIME", "PRIMEVIDEO"],
+      "normalized": "Amazon Prime Video",
+      "category": "Entertainment"
+    },
+    "hotstar": {
+      "patterns": ["HOTSTAR", "DISNEY+ HOTSTAR", "DISNEY HOTSTAR"],
+      "normalized": "Disney+ Hotstar",
+      "category": "Entertainment"
+    },
+    "spotify": {
+      "patterns": ["SPOTIFY", "SPOTIFY INDIA"],
+      "normalized": "Spotify",
+      "category": "Entertainment"
+    },
+    "youtube": {
+      "patterns": ["YOUTUBE PREMIUM", "YOUTUBE", "GOOGLE YOUTUBE"],
+      "normalized": "YouTube Premium",
+      "category": "Entertainment"
+    },
+    "zee5": {
+      "patterns": ["ZEE5", "ZEE ENTERTAINMENT"],
+      "normalized": "ZEE5",
+      "category": "Entertainment"
+    },
+    "sonyliv": {
+      "patterns": ["SONYLIV", "SONY LIV"],
+      "normalized": "SonyLIV",
+      "category": "Entertainment"
+    }
+  },
+  "utilities": {
+    "airtel": {
+      "patterns": ["AIRTEL", "BHARTI AIRTEL", "AIRTEL PREPAID", "AIRTEL POSTPAID"],
+      "normalized": "Airtel",
+      "category": "Bills & Utilities"
+    },
+    "jio": {
+      "patterns": ["JIO", "RELIANCE JIO", "JIO PREPAID", "JIO FIBER", "JIOFIBER"],
+      "normalized": "Jio",
+      "category": "Bills & Utilities"
+    },
+    "vodafone": {
+      "patterns": ["VODAFONE", "VI ", "VODAFONE IDEA", "IDEA CELLULAR"],
+      "normalized": "Vi (Vodafone Idea)",
+      "category": "Bills & Utilities"
+    },
+    "bsnl": {
+      "patterns": ["BSNL", "BHARAT SANCHAR"],
+      "normalized": "BSNL",
+      "category": "Bills & Utilities"
+    },
+    "tata_sky": {
+      "patterns": ["TATA SKY", "TATASKY", "TATA PLAY"],
+      "normalized": "Tata Play",
+      "category": "Bills & Utilities"
+    },
+    "dish_tv": {
+      "patterns": ["DISH TV", "DISHTV"],
+      "normalized": "Dish TV",
+      "category": "Bills & Utilities"
+    },
+    "bescom": {
+      "patterns": ["BESCOM", "BANGALORE ELECTRICITY"],
+      "normalized": "BESCOM",
+      "category": "Bills & Utilities"
+    },
+    "mseb": {
+      "patterns": ["MSEB", "MSEDCL", "MAHARASHTRA STATE ELECTRICITY"],
+      "normalized": "MSEDCL",
+      "category": "Bills & Utilities"
+    },
+    "adani_gas": {
+      "patterns": ["ADANI GAS", "ADANI TOTAL GAS"],
+      "normalized": "Adani Gas",
+      "category": "Bills & Utilities"
+    },
+    "indraprastha_gas": {
+      "patterns": ["IGL", "INDRAPRASTHA GAS"],
+      "normalized": "Indraprastha Gas",
+      "category": "Bills & Utilities"
+    }
+  },
+  "fuel": {
+    "indian_oil": {
+      "patterns": ["INDIAN OIL", "IOCL", "IOC "],
+      "normalized": "Indian Oil",
+      "category": "Transport"
+    },
+    "bharat_petroleum": {
+      "patterns": ["BHARAT PETROLEUM", "BPCL", "BP "],
+      "normalized": "Bharat Petroleum",
+      "category": "Transport"
+    },
+    "hindustan_petroleum": {
+      "patterns": ["HINDUSTAN PETROLEUM", "HPCL", "HP "],
+      "normalized": "Hindustan Petroleum",
+      "category": "Transport"
+    },
+    "shell": {
+      "patterns": ["SHELL", "SHELL INDIA"],
+      "normalized": "Shell",
+      "category": "Transport"
+    },
+    "reliance_petroleum": {
+      "patterns": ["RELIANCE PETROLEUM", "RPL"],
+      "normalized": "Reliance Petroleum",
+      "category": "Transport"
+    }
+  },
+  "pharmacy": {
+    "apollo_pharmacy": {
+      "patterns": ["APOLLO PHARMACY", "APOLLO HEALTH"],
+      "normalized": "Apollo Pharmacy",
+      "category": "Health"
+    },
+    "medplus": {
+      "patterns": ["MEDPLUS", "MED PLUS"],
+      "normalized": "MedPlus",
+      "category": "Health"
+    },
+    "netmeds": {
+      "patterns": ["NETMEDS", "NET MEDS"],
+      "normalized": "Netmeds",
+      "category": "Health"
+    },
+    "pharmeasy": {
+      "patterns": ["PHARMEASY", "PHARM EASY"],
+      "normalized": "PharmEasy",
+      "category": "Health"
+    },
+    "1mg": {
+      "patterns": ["1MG", "ONEMG", "TATA 1MG"],
+      "normalized": "1mg",
+      "category": "Health"
+    }
+  },
+  "payments": {
+    "paytm": {
+      "patterns": ["PAYTM", "PAYTM PAYMENTS", "ONE97"],
+      "normalized": "Paytm",
+      "category": "Transfers"
+    },
+    "phonepe": {
+      "patterns": ["PHONEPE", "PHONE PE"],
+      "normalized": "PhonePe",
+      "category": "Transfers"
+    },
+    "googlepay": {
+      "patterns": ["GOOGLE PAY", "GOOGLEPAY", "GPAY", "G PAY"],
+      "normalized": "Google Pay",
+      "category": "Transfers"
+    },
+    "amazonpay": {
+      "patterns": ["AMAZON PAY", "AMAZONPAY"],
+      "normalized": "Amazon Pay",
+      "category": "Transfers"
+    },
+    "mobikwik": {
+      "patterns": ["MOBIKWIK", "MOBI KWIK"],
+      "normalized": "MobiKwik",
+      "category": "Transfers"
+    },
+    "freecharge": {
+      "patterns": ["FREECHARGE", "FREE CHARGE"],
+      "normalized": "Freecharge",
+      "category": "Transfers"
+    }
+  },
+  "coffee_restaurants": {
+    "starbucks": {
+      "patterns": ["STARBUCKS", "STARBUCKS COFFEE", "TATA STARBUCKS"],
+      "normalized": "Starbucks",
+      "category": "Food & Dining"
+    },
+    "cafe_coffee_day": {
+      "patterns": ["CAFE COFFEE DAY", "CCD", "COFFEE DAY"],
+      "normalized": "Café Coffee Day",
+      "category": "Food & Dining"
+    },
+    "barista": {
+      "patterns": ["BARISTA", "BARISTA COFFEE"],
+      "normalized": "Barista",
+      "category": "Food & Dining"
+    },
+    "costa_coffee": {
+      "patterns": ["COSTA COFFEE", "COSTA"],
+      "normalized": "Costa Coffee",
+      "category": "Food & Dining"
+    }
+  },
+  "education": {
+    "byjus": {
+      "patterns": ["BYJU'S", "BYJUS", "THINK AND LEARN"],
+      "normalized": "BYJU'S",
+      "category": "Education"
+    },
+    "unacademy": {
+      "patterns": ["UNACADEMY", "SORTING HAT TECHNOLOGIES"],
+      "normalized": "Unacademy",
+      "category": "Education"
+    },
+    "upgrad": {
+      "patterns": ["UPGRAD", "UP GRAD"],
+      "normalized": "upGrad",
+      "category": "Education"
+    },
+    "coursera": {
+      "patterns": ["COURSERA"],
+      "normalized": "Coursera",
+      "category": "Education"
+    }
+  },
+  "fitness": {
+    "cult_fit": {
+      "patterns": ["CULT.FIT", "CULTFIT", "CURE.FIT", "CUREFIT"],
+      "normalized": "Cult.fit",
+      "category": "Health"
+    },
+    "gold_gym": {
+      "patterns": ["GOLD'S GYM", "GOLDS GYM"],
+      "normalized": "Gold's Gym",
+      "category": "Health"
+    },
+    "fitness_first": {
+      "patterns": ["FITNESS FIRST"],
+      "normalized": "Fitness First",
+      "category": "Health"
+    }
+  },
+  "travel": {
+    "makemytrip": {
+      "patterns": ["MAKEMYTRIP", "MMT", "MAKE MY TRIP"],
+      "normalized": "MakeMyTrip",
+      "category": "Transport"
+    },
+    "goibibo": {
+      "patterns": ["GOIBIBO", "GO IBIBO"],
+      "normalized": "Goibibo",
+      "category": "Transport"
+    },
+    "cleartrip": {
+      "patterns": ["CLEARTRIP", "CLEAR TRIP"],
+      "normalized": "Cleartrip",
+      "category": "Transport"
+    },
+    "yatra": {
+      "patterns": ["YATRA", "YATRA ONLINE"],
+      "normalized": "Yatra",
+      "category": "Transport"
+    },
+    "oyo": {
+      "patterns": ["OYO", "OYO ROOMS", "ORAVEL STAYS"],
+      "normalized": "OYO",
+      "category": "Transport"
+    },
+    "airbnb": {
+      "patterns": ["AIRBNB", "AIR BNB"],
+      "normalized": "Airbnb",
+      "category": "Transport"
+    }
+  },
+  "sports": {
+    "decathlon": {
+      "patterns": ["DECATHLON"],
+      "normalized": "Decathlon",
+      "category": "Shopping"
+    },
+    "nike": {
+      "patterns": ["NIKE", "NIKE INDIA"],
+      "normalized": "Nike",
+      "category": "Shopping"
+    },
+    "adidas": {
+      "patterns": ["ADIDAS"],
+      "normalized": "Adidas",
+      "category": "Shopping"
+    },
+    "puma": {
+      "patterns": ["PUMA"],
+      "normalized": "Puma",
+      "category": "Shopping"
+    }
+  }
+}

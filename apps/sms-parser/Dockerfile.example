@@ -1,0 +1,23 @@
+# Example Dockerfile for Node.js SMS parser service
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json ./
+COPY tsconfig.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code
+COPY src ./src
+
+# Build TypeScript
+RUN npm run build
+
+# Expose port (if running as HTTP service)
+EXPOSE 3000
+
+# Run the service
+CMD ["node", "dist/index.js"]

@@ -1,0 +1,520 @@
+# Smart Money Assistant - Cursor Rules
+# React Native + Expo + TypeScript Mobile App with Node.js Backend
+
+## Project Overview
+Smart Money Assistant is a personal finance management app for Indian users.
+- Mobile: React Native 0.73, Expo SDK 50, TypeScript 5.x
+- Backend: Node.js 20, Fastify 4, tRPC v11, BullMQ
+- Database: MongoDB Atlas (mongoose), Redis (ioredis)
+- AI: Claude API (claude-sonnet-4-20250514), fastText, spaCy (Python 3.11)
+- Auth: Clerk
+- Infrastructure: Railway (Phase 1), Firebase FCM, PostHog
+
+## Core Architecture Rules
+
+### 1. Type Safety & Shared Types
+- ALL types MUST be defined in `packages/shared-types` before use in any service
+- Import types from `@smartmoney/shared-types` in all services
+- NO duplicate type definitions across services
+- Use `import type` for type-only imports
+- All API request/response types must be defined in shared-types
+- Zod schemas must be co-located with TypeScript types
+
+```typescript
+// ✅ CORRECT
+import type { Transaction, TransactionCreateInput } from '@smartmoney/shared-types';
+import { transactionSchema } from '@smartmoney/shared-types/schemas';
+
+// ❌ WRONG
+type Transaction = { ... }; // Defined locally instead of shared-types
+```
+
+### 2. API Communication - tRPC Only
+- ALL API routes MUST use tRPC procedures
+- NO raw REST endpoints in the mobile app
+- NO fetch() or axios calls to backend from mobile
+- Use `@trpc/client` with React Query hooks
+- All tRPC routers must be in `packages/api/src/router.ts`
+- Backend procedures must be organized by domain (transactions, insights, auth, etc.)
+
+```typescript
+// ✅ CORRECT
+const { data, isLoading } = trpc.transactions.list.useQuery({ 
+  limit: 20, 
+  offset: 0 
+});
+
+// ❌ WRONG
+const response = await fetch('/api/transactions');
+```
+
+### 3. TypeScript Strict Mode
+- NO `any` types - use `unknown` and narrow with type guards
+- ALL async functions MUST have explicit return types
+- Enable strict mode in all tsconfig.json files
+- Use discriminated unions for complex state
+- Prefer `const` assertions for literal types
+
+```typescript
+// ✅ CORRECT
+async function fetchTransaction(id: string): Promise<Transaction | null> {
+  const data: unknown = await api.get(id);
+  if (isTransaction(data)) {
+    return data;
+  }
+  return null;
+}
+
+// ❌ WRONG
+async function fetchTransaction(id: string) {
+  const data: any = await api.get(id);
+  return data;
+}
+```
+
+### 4. MongoDB Query Optimization
+- ALL read operations MUST use `.lean()` for plain JavaScript objects
+- Use `.select()` to limit fields returned
+- Index all frequently queried fields
+- Use aggregation pipelines for complex queries
+- NO N+1 queries - use populate or aggregation
+
+```typescript
+// ✅ CORRECT
+const transactions = await Transaction.find({ userId })
+  .select('amount category date')
+  .lean()
+  .limit(100);
+
+// ❌ WRONG
+const transactions = await Transaction.find({ userId });
+```
+
+### 5. BullMQ Job Configuration
+- ALL BullMQ jobs MUST have `retry: 3`
+- ALL jobs MUST have `backoff: { type: 'exponential' }`
+- Set appropriate `removeOnComplete` and `removeOnFail` options
+- Use job priorities for critical operations
+- Implement idempotent job handlers
+
+```typescript
+// ✅ CORRECT
+await insightQueue.add('generate-insights', payload, {
+  retry: 3,
+  backoff: { type: 'exponential' },
+  removeOnComplete: 100,
+  removeOnFail: 1000,
+});
+
+// ❌ WRONG
+await insightQueue.add('generate-insights', payload);
+```
+
+### 6. Claude API Usage - Batch Only
+- Claude API calls MUST NEVER be made per-transaction
+- ONLY call Claude API for insight generation batches
+- Batch minimum: 10 transactions or 24-hour window
+- Cache Claude responses in Redis with 7-day TTL
+- Rate limit: max 10 requests per minute
+- Implement exponential backoff for API errors
+
+```typescript
+// ✅ CORRECT
+async function generateInsightsBatch(transactions: Transaction[]): Promise<Insight[]> {
+  if (transactions.length < 10) {
+    throw new Error('Minimum 10 transactions required for batch');
+  }
+  const cacheKey = `insights:${hash(transactions)}`;
+  const cached = await redis.get(cacheKey);
+  if (cached) return JSON.parse(cached);
+  
+  const insights = await claudeAPI.generateInsights(transactions);
+  await redis.setex(cacheKey, 604800, JSON.stringify(insights));
+  return insights;
+}
+
+// ❌ WRONG
+async function analyzeTransaction(transaction: Transaction) {
+  return await claudeAPI.analyze(transaction); // Per-transaction call!
+}
+```
+
+### 7. Environment Variables Validation
+- ALL environment variables MUST be validated with Zod at startup
+- Validation must happen in each service's entry point
+- App MUST fail fast if validation fails
+- Use `.env.example` files in each service
+- NO process.env access without validation
+
+```typescript
+// ✅ CORRECT
+import { z } from 'zod';
+
+const envSchema = z.object({
+  DATABASE_URL: z.string().url(),
+  REDIS_URL: z.string().url(),
+  CLAUDE_API_KEY: z.string().min(1),
+  NODE_ENV: z.enum(['development', 'production', 'test']),
+});
+
+export const env = envSchema.parse(process.env);
+
+// ❌ WRONG
+const apiKey = process.env.CLAUDE_API_KEY; // No validation
+```
+
+### 8. Currency Handling - Integer Paise
+- ALL Indian Rupee amounts MUST be stored as integer paise (1 INR = 100 paise)
+- Use utility functions for conversion: `rupeesToPaise()`, `paiseToRupees()`
+- Display formatting must use Intl.NumberFormat with INR locale
+- NO floating-point arithmetic for money
+- Database schema: `amount: { type: Number, required: true }` (in paise)
+
+```typescript
+// ✅ CORRECT
+const amountInPaise = rupeesToPaise(1234.56); // 123456
+await Transaction.create({ amount: amountInPaise });
+
+const displayAmount = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+}).format(paiseToRupees(amountInPaise));
+
+// ❌ WRONG
+await Transaction.create({ amount: 1234.56 }); // Floating point!
+```
+
+### 9. Testing Requirements
+- Backend: Jest with minimum 80% coverage
+- Mobile E2E: Detox for critical user flows
+- Unit tests for all utility functions
+- Integration tests for tRPC procedures
+- Mock external APIs (Claude, Clerk, Firebase)
+- Test files co-located with source: `*.test.ts`, `*.spec.ts`
+
+```typescript
+// ✅ CORRECT
+describe('Transaction Service', () => {
+  it('should convert rupees to paise correctly', () => {
+    expect(rupeesToPaise(100.50)).toBe(10050);
+  });
+  
+  it('should create transaction with amount in paise', async () => {
+    const transaction = await createTransaction({
+      amount: rupeesToPaise(500),
+      category: 'food',
+    });
+    expect(transaction.amount).toBe(50000);
+  });
+});
+```
+
+### 10. Error Handling
+- Use custom error classes extending Error
+- All tRPC procedures must use TRPCError with appropriate codes
+- Log errors with context using structured logging
+- Never expose internal errors to client
+- Implement global error boundary in React Native
+
+```typescript
+// ✅ CORRECT
+import { TRPCError } from '@trpc/server';
+
+if (!transaction) {
+  throw new TRPCError({
+    code: 'NOT_FOUND',
+    message: 'Transaction not found',
+  });
+}
+
+// ❌ WRONG
+throw new Error('Transaction not found'); // Generic error
+```
+
+## Mobile App Specific Rules
+
+### React Native & Expo
+- Use Expo Router for navigation (file-based routing)
+- All screens in `apps/mobile/app/` directory
+- Use NativeWind for styling (Tailwind CSS)
+- React Native Paper for UI components
+- Victory Native for charts
+- Zustand for state management (no Redux)
+
+### State Management with Zustand
+- Create domain-specific stores (auth, transactions, insights)
+- Use immer middleware for immutable updates
+- Persist auth state with AsyncStorage
+- NO global state for server data (use React Query via tRPC)
+
+```typescript
+// ✅ CORRECT
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+
+interface TransactionFilters {
+  category: string | null;
+  dateRange: [Date, Date] | null;
+  setCategory: (category: string | null) => void;
+}
+
+export const useTransactionFilters = create<TransactionFilters>()(
+  immer((set) => ({
+    category: null,
+    dateRange: null,
+    setCategory: (category) => set((state) => { state.category = category; }),
+  }))
+);
+```
+
+### Styling with NativeWind
+- Use Tailwind utility classes via className prop
+- Define custom colors in tailwind.config.js
+- Use responsive modifiers: `sm:`, `md:`, `lg:`
+- Prefer NativeWind over StyleSheet.create
+
+```typescript
+// ✅ CORRECT
+<View className="flex-1 bg-white p-4">
+  <Text className="text-2xl font-bold text-gray-900">
+    Smart Money Assistant
+  </Text>
+</View>
+
+// ❌ WRONG
+<View style={styles.container}>
+  <Text style={styles.title}>Smart Money Assistant</Text>
+</View>
+```
+
+## Backend Specific Rules
+
+### Fastify Server Setup
+- Use Fastify plugins for modularity
+- Register tRPC plugin for API routes
+- Enable CORS for mobile app origin
+- Use helmet for security headers
+- Implement rate limiting with @fastify/rate-limit
+
+### Authentication with Clerk
+- Verify Clerk JWT on all protected tRPC procedures
+- Extract userId from JWT claims
+- Store userId in tRPC context
+- NO password handling (Clerk manages auth)
+
+```typescript
+// ✅ CORRECT
+export const protectedProcedure = publicProcedure.use(async ({ ctx, next }) => {
+  if (!ctx.userId) {
+    throw new TRPCError({ code: 'UNAUTHORIZED' });
+  }
+  return next({ ctx: { ...ctx, userId: ctx.userId } });
+});
+```
+
+### Redis Caching Strategy
+- Cache user insights: 7-day TTL
+- Cache transaction summaries: 1-hour TTL
+- Use Redis for BullMQ job queues
+- Implement cache invalidation on data mutations
+- Use Redis pub/sub for real-time updates
+
+### Python Microservice (spaCy/fastText)
+- Expose REST API for text classification
+- Use FastAPI framework
+- Containerize with Docker
+- Health check endpoint: `/health`
+- Process transaction descriptions for category prediction
+
+## Code Organization
+
+### Monorepo Structure
+```
+smartMoneyAssistant/
+├── apps/
+│   ├── mobile/          # React Native Expo app
+│   └── backend/         # Node.js Fastify server
+├── packages/
+│   ├── api/             # tRPC router definitions
+│   └── shared-types/    # Shared TypeScript types & Zod schemas
+├── services/
+│   └── insights-engine/ # Python spaCy/fastText service
+└── .cursorrules         # This file
+```
+
+### Import Order
+1. External dependencies (react, react-native, etc.)
+2. Internal packages (@smartmoney/*)
+3. Relative imports (./components, ../utils)
+4. Type imports (import type)
+5. Styles/assets
+
+```typescript
+// ✅ CORRECT
+import React from 'react';
+import { View, Text } from 'react-native';
+import { trpc } from '@smartmoney/api/client';
+import type { Transaction } from '@smartmoney/shared-types';
+import { TransactionCard } from './components/TransactionCard';
+import type { Props } from './types';
+```
+
+## Performance Guidelines
+
+### Mobile Performance
+- Use React.memo for expensive components
+- Implement FlatList with proper keyExtractor
+- Lazy load screens with React.lazy
+- Optimize images with Expo Image
+- Use Hermes JavaScript engine
+
+### Backend Performance
+- Use MongoDB indexes on userId, date, category
+- Implement pagination for all list endpoints (limit: 20 default)
+- Use Redis caching for expensive queries
+- Profile slow queries with MongoDB explain()
+- Use BullMQ for async operations (insights, notifications)
+
+## Security Rules
+
+### Data Protection
+- Never log sensitive data (amounts, user details)
+- Sanitize all user inputs
+- Use parameterized queries (mongoose handles this)
+- Validate all tRPC inputs with Zod
+- Implement rate limiting on auth endpoints
+
+### API Security
+- Verify Clerk JWT signature
+- Use HTTPS only in production
+- Set secure cookie flags
+- Implement CSRF protection
+- Rotate API keys regularly
+
+## Deployment & Infrastructure
+
+### Railway Deployment (Phase 1)
+- Separate services: backend, Redis, MongoDB
+- Use Railway environment variables
+- Enable auto-deploy from main branch
+- Configure health checks
+- Set up monitoring with PostHog
+
+### Firebase Cloud Messaging
+- Send push notifications for insights
+- Batch notifications (max 500 per request)
+- Handle token refresh in mobile app
+- Store FCM tokens in MongoDB
+
+### Monitoring with PostHog
+- Track key user events: transaction_created, insight_viewed
+- Monitor API latency
+- Set up error tracking
+- Create funnels for onboarding flow
+
+## Git Workflow
+
+### Commit Messages
+- Use conventional commits: `feat:`, `fix:`, `chore:`, `docs:`
+- Reference issue numbers: `feat: add transaction filters (#123)`
+- Keep commits atomic and focused
+
+### Branch Naming
+- Feature: `feature/transaction-filters`
+- Bug fix: `fix/amount-calculation`
+- Hotfix: `hotfix/critical-auth-bug`
+
+### Pull Request Requirements
+- All tests must pass
+- No TypeScript errors
+- Code review required
+- Update relevant documentation
+
+## Documentation
+
+### Code Comments
+- Use JSDoc for public functions
+- Explain WHY, not WHAT
+- Document complex algorithms
+- Add TODO comments with issue numbers
+
+### README Files
+- Each service must have README.md
+- Include setup instructions
+- Document environment variables
+- Provide example usage
+
+## AI Assistant Guidelines
+
+When helping with this project:
+1. Always check if types exist in shared-types before creating new ones
+2. Suggest tRPC procedures instead of REST endpoints
+3. Remind about .lean() for MongoDB queries
+4. Enforce integer paise for currency amounts
+5. Validate environment variables with Zod
+6. Use unknown instead of any
+7. Add explicit return types to async functions
+8. Configure BullMQ jobs with retry and backoff
+9. Batch Claude API calls (never per-transaction)
+10. Write tests for new features
+
+## Common Patterns
+
+### Creating a New tRPC Procedure
+```typescript
+export const transactionRouter = router({
+  create: protectedProcedure
+    .input(transactionCreateSchema)
+    .output(transactionSchema)
+    .mutation(async ({ ctx, input }): Promise<Transaction> => {
+      const amountInPaise = rupeesToPaise(input.amount);
+      const transaction = await Transaction.create({
+        ...input,
+        amount: amountInPaise,
+        userId: ctx.userId,
+      });
+      return transaction.toObject();
+    }),
+});
+```
+
+### Creating a New BullMQ Job
+```typescript
+export async function queueInsightGeneration(userId: string): Promise<void> {
+  await insightQueue.add(
+    'generate-insights',
+    { userId },
+    {
+      retry: 3,
+      backoff: { type: 'exponential' },
+      removeOnComplete: 100,
+      removeOnFail: 1000,
+      priority: 1,
+    }
+  );
+}
+```
+
+### Currency Conversion Utilities
+```typescript
+export function rupeesToPaise(rupees: number): number {
+  return Math.round(rupees * 100);
+}
+
+export function paiseToRupees(paise: number): number {
+  return paise / 100;
+}
+
+export function formatINR(paise: number): string {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+  }).format(paiseToRupees(paise));
+}
+```
+
+---
+
+**Last Updated:** 2025-05-02
+**Version:** 1.0.0
+**Maintainer:** Smart Money Assistant Team

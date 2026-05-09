@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # Python merchant normalizer service
+  merchant-normalizer:
+    build:
+      context: ../sms-parser
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8001/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - sms-parser-network
+
+  # Node.js SMS parser service (example usage)
+  sms-parser-example:
+    build:
+      context: .
+      dockerfile: Dockerfile.example
+    depends_on:
+      merchant-normalizer:
+        condition: service_healthy
+    environment:
+      - MERCHANT_NORMALIZER_URL=http://merchant-normalizer:8001
+      - NODE_ENV=production
+    networks:
+      - sms-parser-network
+
+networks:
+  sms-parser-network:
+    driver: bridge

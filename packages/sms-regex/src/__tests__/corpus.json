@@ -1,0 +1,473 @@
+[
+  {
+    "sender": "HDFCBK",
+    "body": "Rs.1,250.00 debited from A/c **4567 on 15-Jan-24 at SWIGGY BANGALORE. Avl Bal: Rs.45,678.90. Not you? Call 18002586161",
+    "expected": {
+      "amount": 125000,
+      "type": "DEBIT",
+      "merchantRaw": "SWIGGY BANGALORE",
+      "accountLast4": "4567"
+    }
+  },
+  {
+    "sender": "HDFCBK",
+    "body": "Rs.500.00 credited to A/c **4567 on 16-Jan-24 from UPI-GOOGLE PAY. Avl Bal: Rs.46,178.90",
+    "expected": {
+      "amount": 50000,
+      "type": "CREDIT",
+      "merchantRaw": "GOOGLE PAY"
+    }
+  },
+  {
+    "sender": "HDFCBK",
+    "body": "Rs.2,350.50 debited from Card **1234 at AMAZON INDIA on 17-Jan-24. Avl Bal: Rs.43,828.40",
+    "expected": {
+      "amount": 235050,
+      "type": "DEBIT",
+      "merchantRaw": "AMAZON INDIA",
+      "accountLast4": "1234"
+    }
+  },
+  {
+    "sender": "HDFCBK",
+    "body": "Rs.15,000.00 credited to your A/c **4567 via UPI from john@paytm on 18-Jan-24. Avl Bal: Rs.58,828.40",
+    "expected": {
+      "amount": 1500000,
+      "type": "CREDIT",
+      "merchantRaw": "john@paytm",
+      "upiId": "john@paytm"
+    }
+  },
+  {
+    "sender": "HDFCBK",
+    "body": "Rs.899.00 spent on Card **1234 at NETFLIX.COM on 19-Jan-24. Avl Bal: Rs.57,929.40",
+    "expected": {
+      "amount": 89900,
+      "type": "DEBIT",
+      "merchantRaw": "NETFLIX.COM"
+    }
+  },
+  {
+    "sender": "SBIINB",
+    "body": "Rs.3,450.00 debited from A/c XX7890 on 20-Jan-24 at RELIANCE DIGITAL. Avl Bal: Rs.1,25,678.50. Ref No: 402345678901",
+    "expected": {
+      "amount": 345000,
+      "type": "DEBIT",
+      "merchantRaw": "RELIANCE DIGITAL",
+      "accountLast4": "7890",
+      "transactionRef": "402345678901"
+    }
+  },
+  {
+    "sender": "SBIINB",
+    "body": "Rs.25,000.00 credited to A/c XX7890 on 21-Jan-24 from SALARY CREDIT. Avl Bal: Rs.1,50,678.50",
+    "expected": {
+      "amount": 2500000,
+      "type": "CREDIT",
+      "merchantRaw": "SALARY CREDIT"
+    }
+  },
+  {
+    "sender": "SBIINB",
+    "body": "Debited Rs.750.00 from A/c XX7890 to UBER INDIA on 22-Jan-24. Avl Bal: Rs.1,49,928.50",
+    "expected": {
+      "amount": 75000,
+      "type": "DEBIT",
+      "merchantRaw": "UBER INDIA"
+    }
+  },
+  {
+    "sender": "SBIINB",
+    "body": "Rs.5,000.00 withdrawn from A/c XX7890 at SBI ATM KORAMANGALA on 23-Jan-24. Avl Bal: Rs.1,44,928.50",
+    "expected": {
+      "amount": 500000,
+      "type": "DEBIT",
+      "merchantRaw": "SBI ATM KORAMANGALA"
+    }
+  },
+  {
+    "sender": "SBIINB",
+    "body": "Credited Rs.1,200.00 to A/c XX7890 from UPI-PHONEPE on 24-Jan-24. Avl Bal: Rs.1,46,128.50",
+    "expected": {
+      "amount": 120000,
+      "type": "CREDIT",
+      "merchantRaw": "PHONEPE"
+    }
+  },
+  {
+    "sender": "ICICIB",
+    "body": "Rs.2,100.00 debited from A/c **3456 on 25-Jan-24 at ZOMATO BANGALORE. Avl Bal: Rs.78,900.00. Txn ID: ICB123456789",
+    "expected": {
+      "amount": 210000,
+      "type": "DEBIT",
+      "merchantRaw": "ZOMATO BANGALORE",
+      "accountLast4": "3456",
+      "transactionRef": "ICB123456789"
+    }
+  },
+  {
+    "sender": "ICICIB",
+    "body": "Rs.10,000.00 credited to A/c **3456 on 26-Jan-24 from INTEREST CREDIT. Avl Bal: Rs.88,900.00",
+    "expected": {
+      "amount": 1000000,
+      "type": "CREDIT",
+      "merchantRaw": "INTEREST CREDIT"
+    }
+  },
+  {
+    "sender": "ICICIB",
+    "body": "Rs.1,850.50 spent on Card **3456 at BIG BAZAAR on 27-Jan-24. Avl Bal: Rs.87,049.50",
+    "expected": {
+      "amount": 185050,
+      "type": "DEBIT",
+      "merchantRaw": "BIG BAZAAR"
+    }
+  },
+  {
+    "sender": "ICICIB",
+    "body": "Rs.3,500.00 debited from A/c **3456 via UPI to merchant@paytm on 28-Jan-24. Avl Bal: Rs.83,549.50",
+    "expected": {
+      "amount": 350000,
+      "type": "DEBIT",
+      "merchantRaw": "merchant@paytm",
+      "upiId": "merchant@paytm"
+    }
+  },
+  {
+    "sender": "ICICIB",
+    "body": "Rs.500.00 received in A/c **3456 from UPI-GPAY on 29-Jan-24. Avl Bal: Rs.84,049.50",
+    "expected": {
+      "amount": 50000,
+      "type": "CREDIT",
+      "merchantRaw": "GPAY"
+    }
+  },
+  {
+    "sender": "AXISBK",
+    "body": "Rs.4,200.00 debited from A/c **6789 on 30-Jan-24 at APOLLO PHARMACY. Avl Bal: Rs.56,800.00. Ref: AXB987654321",
+    "expected": {
+      "amount": 420000,
+      "type": "DEBIT",
+      "merchantRaw": "APOLLO PHARMACY",
+      "accountLast4": "6789",
+      "transactionRef": "AXB987654321"
+    }
+  },
+  {
+    "sender": "AXISBK",
+    "body": "Rs.8,000.00 credited to A/c **6789 on 31-Jan-24 from REFUND AMAZON. Avl Bal: Rs.64,800.00",
+    "expected": {
+      "amount": 800000,
+      "type": "CREDIT",
+      "merchantRaw": "REFUND AMAZON"
+    }
+  },
+  {
+    "sender": "AXISBK",
+    "body": "Debited Rs.1,500.00 from A/c **6789 to BOOKMYSHOW on 01-Feb-24. Avl Bal: Rs.63,300.00",
+    "expected": {
+      "amount": 150000,
+      "type": "DEBIT",
+      "merchantRaw": "BOOKMYSHOW"
+    }
+  },
+  {
+    "sender": "AXISBK",
+    "body": "Rs.12,000.00 spent on Card **6789 at CROMA ELECTRONICS on 02-Feb-24. Avl Bal: Rs.51,300.00",
+    "expected": {
+      "amount": 1200000,
+      "type": "DEBIT",
+      "merchantRaw": "CROMA ELECTRONICS"
+    }
+  },
+  {
+    "sender": "AXISBK",
+    "body": "Credited Rs.2,500.00 to A/c **6789 from UPI-PAYTM on 03-Feb-24. Avl Bal: Rs.53,800.00",
+    "expected": {
+      "amount": 250000,
+      "type": "CREDIT",
+      "merchantRaw": "PAYTM"
+    }
+  },
+  {
+    "sender": "KOTAKB",
+    "body": "Rs.950.00 debited from A/c **2345 on 04-Feb-24 at STARBUCKS COFFEE. Avl Bal: Rs.34,050.00",
+    "expected": {
+      "amount": 95000,
+      "type": "DEBIT",
+      "merchantRaw": "STARBUCKS COFFEE",
+      "accountLast4": "2345"
+    }
+  },
+  {
+    "sender": "KOTAKB",
+    "body": "Rs.20,000.00 credited to A/c **2345 on 05-Feb-24 from FREELANCE PAYMENT. Avl Bal: Rs.54,050.00",
+    "expected": {
+      "amount": 2000000,
+      "type": "CREDIT",
+      "merchantRaw": "FREELANCE PAYMENT"
+    }
+  },
+  {
+    "sender": "KOTAKB",
+    "body": "Rs.3,200.00 debited from Card **2345 via UPI to swiggy@paytm on 06-Feb-24. Avl Bal: Rs.50,850.00",
+    "expected": {
+      "amount": 320000,
+      "type": "DEBIT",
+      "merchantRaw": "swiggy@paytm",
+      "upiId": "swiggy@paytm"
+    }
+  },
+  {
+    "sender": "KOTAKB",
+    "body": "Rs.1,100.00 spent on Card **2345 at FLIPKART on 07-Feb-24. Avl Bal: Rs.49,750.00",
+    "expected": {
+      "amount": 110000,
+      "type": "DEBIT",
+      "merchantRaw": "FLIPKART"
+    }
+  },
+  {
+    "sender": "KOTAKB",
+    "body": "Rs.5,000.00 received in A/c **2345 from UPI-PHONEPE on 08-Feb-24. Avl Bal: Rs.54,750.00",
+    "expected": {
+      "amount": 500000,
+      "type": "CREDIT",
+      "merchantRaw": "PHONEPE"
+    }
+  },
+  {
+    "sender": "PNBSMS",
+    "body": "Rs.2,800.00 debited from A/c **5678 on 09-Feb-24 at PANTALOONS. Avl Bal: Rs.42,200.00. Ref No: PNB456789012",
+    "expected": {
+      "amount": 280000,
+      "type": "DEBIT",
+      "merchantRaw": "PANTALOONS",
+      "accountLast4": "5678",
+      "transactionRef": "PNB456789012"
+    }
+  },
+  {
+    "sender": "PNBSMS",
+    "body": "Rs.15,000.00 credited to A/c **5678 on 10-Feb-24 from PENSION CREDIT. Avl Bal: Rs.57,200.00",
+    "expected": {
+      "amount": 1500000,
+      "type": "CREDIT",
+      "merchantRaw": "PENSION CREDIT"
+    }
+  },
+  {
+    "sender": "PNBSMS",
+    "body": "Rs.1,650.00 withdrawn from A/c **5678 at PNB ATM DELHI on 11-Feb-24. Avl Bal: Rs.55,550.00",
+    "expected": {
+      "amount": 165000,
+      "type": "DEBIT",
+      "merchantRaw": "PNB ATM DELHI"
+    }
+  },
+  {
+    "sender": "PNBSMS",
+    "body": "Rs.4,500.00 debited from A/c **5678 to AIRTEL PREPAID on 12-Feb-24. Avl Bal: Rs.51,050.00",
+    "expected": {
+      "amount": 450000,
+      "type": "DEBIT",
+      "merchantRaw": "AIRTEL PREPAID"
+    }
+  },
+  {
+    "sender": "PNBSMS",
+    "body": "Rs.3,000.00 deposited to A/c **5678 on 13-Feb-24. Avl Bal: Rs.54,050.00",
+    "expected": {
+      "amount": 300000,
+      "type": "CREDIT",
+      "merchantRaw": "deposited to A"
+    }
+  },
+  {
+    "sender": "CANBNK",
+    "body": "Rs.1,750.00 debited from A/c **8901 on 14-Feb-24 at DOMINOS PIZZA. Avl Bal: Rs.38,250.00",
+    "expected": {
+      "amount": 175000,
+      "type": "DEBIT",
+      "merchantRaw": "DOMINOS PIZZA",
+      "accountLast4": "8901"
+    }
+  },
+  {
+    "sender": "CANBNK",
+    "body": "Rs.30,000.00 credited to A/c **8901 on 15-Feb-24 from SALARY TRANSFER. Avl Bal: Rs.68,250.00",
+    "expected": {
+      "amount": 3000000,
+      "type": "CREDIT",
+      "merchantRaw": "SALARY TRANSFER"
+    }
+  },
+  {
+    "sender": "CANBNK",
+    "body": "Rs.2,200.00 withdrawn from A/c **8901 at CANARA ATM on 16-Feb-24. Avl Bal: Rs.66,050.00",
+    "expected": {
+      "amount": 220000,
+      "type": "DEBIT",
+      "merchantRaw": "CANARA ATM"
+    }
+  },
+  {
+    "sender": "CANBNK",
+    "body": "Rs.5,600.00 debited from A/c **8901 to VODAFONE IDEA on 17-Feb-24. Avl Bal: Rs.60,450.00",
+    "expected": {
+      "amount": 560000,
+      "type": "DEBIT",
+      "merchantRaw": "VODAFONE IDEA"
+    }
+  },
+  {
+    "sender": "CANBNK",
+    "body": "Rs.1,800.00 credited to A/c **8901 from CASHBACK on 18-Feb-24. Avl Bal: Rs.62,250.00",
+    "expected": {
+      "amount": 180000,
+      "type": "CREDIT",
+      "merchantRaw": "CASHBACK"
+    }
+  },
+  {
+    "sender": "BOIIND",
+    "body": "Rs.3,900.00 debited from A/c **1122 on 19-Feb-24 at LIFESTYLE STORES. Avl Bal: Rs.46,100.00. Ref: BOB789012345",
+    "expected": {
+      "amount": 390000,
+      "type": "DEBIT",
+      "merchantRaw": "LIFESTYLE STORES",
+      "accountLast4": "1122",
+      "transactionRef": "BOB789012345"
+    }
+  },
+  {
+    "sender": "BOIIND",
+    "body": "Rs.18,000.00 credited to A/c **1122 on 20-Feb-24 from DIVIDEND CREDIT. Avl Bal: Rs.64,100.00",
+    "expected": {
+      "amount": 1800000,
+      "type": "CREDIT",
+      "merchantRaw": "DIVIDEND CREDIT"
+    }
+  },
+  {
+    "sender": "BOIIND",
+    "body": "Rs.2,500.00 withdrawn from A/c **1122 at BOB ATM MUMBAI on 21-Feb-24. Avl Bal: Rs.61,600.00",
+    "expected": {
+      "amount": 250000,
+      "type": "DEBIT",
+      "merchantRaw": "BOB ATM MUMBAI"
+    }
+  },
+  {
+    "sender": "BOIIND",
+    "body": "Rs.6,700.00 debited from A/c **1122 to JIO FIBER on 22-Feb-24. Avl Bal: Rs.54,900.00",
+    "expected": {
+      "amount": 670000,
+      "type": "DEBIT",
+      "merchantRaw": "JIO FIBER"
+    }
+  },
+  {
+    "sender": "BOIIND",
+    "body": "Rs.2,100.00 deposited to A/c **1122 on 23-Feb-24. Avl Bal: Rs.57,000.00",
+    "expected": {
+      "amount": 210000,
+      "type": "CREDIT",
+      "merchantRaw": "deposited to A"
+    }
+  },
+  {
+    "sender": "INDUSB",
+    "body": "Rs.1,450.00 debited from A/c **3344 on 24-Feb-24 at CAFE COFFEE DAY. Avl Bal: Rs.29,550.00",
+    "expected": {
+      "amount": 145000,
+      "type": "DEBIT",
+      "merchantRaw": "CAFE COFFEE DAY",
+      "accountLast4": "3344"
+    }
+  },
+  {
+    "sender": "INDUSB",
+    "body": "Rs.25,000.00 credited to A/c **3344 on 25-Feb-24 from BONUS PAYMENT. Avl Bal: Rs.54,550.00",
+    "expected": {
+      "amount": 2500000,
+      "type": "CREDIT",
+      "merchantRaw": "BONUS PAYMENT"
+    }
+  },
+  {
+    "sender": "INDUSB",
+    "body": "Rs.3,800.00 spent on Card **3344 at MYNTRA on 26-Feb-24. Avl Bal: Rs.50,750.00",
+    "expected": {
+      "amount": 380000,
+      "type": "DEBIT",
+      "merchantRaw": "MYNTRA"
+    }
+  },
+  {
+    "sender": "INDUSB",
+    "body": "Rs.7,200.00 debited from A/c **3344 to TATA SKY on 27-Feb-24. Avl Bal: Rs.43,550.00",
+    "expected": {
+      "amount": 720000,
+      "type": "DEBIT",
+      "merchantRaw": "TATA SKY"
+    }
+  },
+  {
+    "sender": "INDUSB",
+    "body": "Rs.4,000.00 received in A/c **3344 from UPI-BHIM on 28-Feb-24. Avl Bal: Rs.47,550.00",
+    "expected": {
+      "amount": 400000,
+      "type": "CREDIT",
+      "merchantRaw": "BHIM"
+    }
+  },
+  {
+    "sender": "YESBNK",
+    "body": "Rs.2,650.00 debited from A/c **5566 on 01-Mar-24 at WESTSIDE. Avl Bal: Rs.37,350.00. Transaction ID: YES123456789",
+    "expected": {
+      "amount": 265000,
+      "type": "DEBIT",
+      "merchantRaw": "WESTSIDE",
+      "accountLast4": "5566",
+      "transactionRef": "YES123456789"
+    }
+  },
+  {
+    "sender": "YESBNK",
+    "body": "Rs.22,000.00 credited to A/c **5566 on 02-Mar-24 from COMMISSION CREDIT. Avl Bal: Rs.59,350.00",
+    "expected": {
+      "amount": 2200000,
+      "type": "CREDIT",
+      "merchantRaw": "COMMISSION CREDIT"
+    }
+  },
+  {
+    "sender": "YESBNK",
+    "body": "Rs.4,100.00 spent on Card **5566 at DECATHLON on 03-Mar-24. Avl Bal: Rs.55,250.00",
+    "expected": {
+      "amount": 410000,
+      "type": "DEBIT",
+      "merchantRaw": "DECATHLON"
+    }
+  },
+  {
+    "sender": "YESBNK",
+    "body": "Rs.8,500.00 debited from A/c **5566 via UPI to merchant@ybl on 04-Mar-24. Avl Bal: Rs.46,750.00",
+    "expected": {
+      "amount": 850000,
+      "type": "DEBIT",
+      "merchantRaw": "merchant@ybl",
+      "upiId": "merchant@ybl"
+    }
+  },
+  {
+    "sender": "YESBNK",
+    "body": "Rs.3,500.00 received in A/c **5566 from UPI-GPAY on 05-Mar-24. Avl Bal: Rs.50,250.00",
+    "expected": {
+      "amount": 350000,
+      "type": "CREDIT",
+      "merchantRaw": "GPAY"
+    }
+  }
+]
